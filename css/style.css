@@ -1,0 +1,383 @@
+/* =========================================
+   1. IMPORTACIÓN DE FUENTE Y VARIABLES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Paleta DannCam */
+    --color-claro: #DCF3EC;      /* Fondo body */
+    --color-lila: #C5DCD3;       /* Acentos claros / Headers */
+    --color-medio: #85C7DF;      /* Acentos formulario / Hover */
+    --color-grisaceo: #58B4A6;   /* Primary Button / Main Text */
+    --color-oscuro: #3C766B;     /* Titles / Text Dark */
+
+    /* Mapeo a variables funcionales */
+    --primary: var(--color-grisaceo);
+    --primary-dark: var(--color-oscuro);
+    --bg-body: var(--color-claro);
+    --bg-card: #ffffff;
+    --text-main: var(--color-oscuro);
+    --text-muted: #5a6b65;
+    --border-color: #bce3db;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(60, 118, 107, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(60, 118, 107, 0.1), 0 2px 4px -2px rgba(60, 118, 107, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(60, 118, 107, 0.1), 0 4px 6px -4px rgba(60, 118, 107, 0.1);
+}
+
+/* =========================================
+   2. CONFIGURACIÓN GENERAL (BODY & TYPO)
+   ========================================= */
+body {
+    font-family: 'Outfit', sans-serif !important;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+
+    /* CONFIGURACIÓN FLEXBOX PARA FOOTER FIJO (STICKY FOOTER) */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--color-oscuro);
+}
+
+/* =========================================
+   3. COMPONENTES: TARJETAS (CARDS)
+   ========================================= */
+.card {
+    border: none;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(60, 118, 107, 0.15), 0 8px 10px -6px rgba(60, 118, 107, 0.15) !important;
+}
+
+/* =========================================
+   4. COMPONENTES: TABLAS
+   ========================================= */
+.table-responsive {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--color-lila);
+    color: var(--color-oscuro);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f0fdf9;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   5. COMPONENTES: FORMULARIOS
+   ========================================= */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    background-color: #fff;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-medio);
+    box-shadow: 0 0 0 4px rgba(133, 199, 223, 0.2);
+    outline: none;
+}
+
+/* =========================================
+   6. COMPONENTES: BOTONES
+   ========================================= */
+.btn {
+    border-radius: 10px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(88, 180, 166, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(60, 118, 107, 0.4);
+}
+
+/* Botones de acción (Editar/Borrar) */
+.btn-action {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-edit {
+    color: var(--primary);
+    background-color: rgba(88, 180, 166, 0.1);
+    border: none;
+}
+
+.btn-edit:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-delete {
+    color: #ef4444;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: none;
+}
+
+.btn-delete:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* =========================================
+   7. COMPONENTES: BADGES (ETIQUETAS)
+   ========================================= */
+.badge {
+    padding: 0.5em 0.8em;
+    font-weight: 600;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.badge-stock-ok {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-stock-low {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-category {
+    background-color: var(--color-lila);
+    color: var(--color-oscuro);
+    border: 1px solid var(--border-color);
+}
+
+/* =========================================
+   8. COMPONENTES: MODAL
+   ========================================= */
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+    background-color: #fff;
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-title {
+    color: var(--color-oscuro);
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem;
+    background-color: #f9fafb;
+    border-radius: 0 0 20px 20px;
+}
+
+/* =========================================
+   9. HEADER PRINCIPAL & BUSCADOR
+   ========================================= */
+.main-header {
+    background: white;
+    padding: 1.5rem 0;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-container {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-input {
+    padding-left: 2.75rem !important;
+}
+
+/* =========================================
+   10. ANIMACIONES
+   ========================================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* =========================================
+   11. ESTILOS ESPECÍFICOS PARA LOGIN
+   ========================================= */
+/* Centrado vertical y horizontal solo para el login */
+.login-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.login-logo {
+    max-width: 180px;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Input Groups Personalizados (Login) --- */
+.input-group-text {
+    background-color: #fff;
+    border-right: none;
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    border-radius: 10px 0 0 10px;
+}
+
+.input-group .form-control {
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+}
+
+.input-group .form-control:focus {
+    box-shadow: none;
+    border-color: var(--border-color);
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: var(--color-medio);
+    color: var(--color-medio);
+}
+
+.input-group:focus-within .form-control {
+    border-color: var(--color-medio);
+    box-shadow: 0 0 0 4px rgba(133, 199, 223, 0.2);
+}
+
+.btn-password-toggle {
+    border-radius: 0 10px 10px 0;
+    border-color: var(--border-color);
+    border-left: none;
+}
+
+.btn-password-toggle:hover {
+    background-color: transparent;
+    color: var(--color-medio);
+    border-color: var(--color-medio);
+}
+
+/* =========================================
+   12. ESTILOS DEL FOOTER
+   ========================================= */
+.footer {
+    background-color: #fff;
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    width: 100%;
+    margin-top: auto; /* IMPORTANTE: Esto hace que se quede abajo */
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--color-grisaceo);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px rgba(60, 118, 107, 0.2);
+}
+
+.copyright p {
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
